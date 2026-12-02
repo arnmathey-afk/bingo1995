@@ -1,0 +1,26 @@
+{
+  "name": "bingo-jean-mich-mich",
+  "productName": "Le bingo de Jean Mich Mich",
+  "version": "1.0.0",
+  "description": "Bingo de Noël sur deux écrans : un pupitre 1–90 sur le portable, l'affichage public sur l'autre écran.",
+  "main": "src/main.js",
+  "scripts": {
+    "postinstall": "node scripts/fetch-fonts.js",
+    "start": "electron .",
+    "test": "node --test test/state.test.js",
+    "dist": "electron-builder --win portable nsis"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "ch.jeanmichmich.bingo",
+    "productName": "Bingo Jean Mich Mich",
+    "files": ["src/**/*", "package.json"],
+    "win": { "target": ["portable", "nsis"] },
+    "portable": { "artifactName": "Bingo-Jean-Mich-Mich-portable.exe" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  },
+  "license": "MIT"
+}

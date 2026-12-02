@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com">
+<title>Le bingo de Jean Mich Mich</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&amp;family=Chewy&amp;family=Patrick+Hand&amp;display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+body { background: #b3122a; -webkit-app-region: drag; }
+.stage { width: 960px; height: 1080px; padding: 16px 26px 26px; display: flex; flex-direction: column; gap: 16px; }
+.flake { position: absolute; opacity: .5; }
+.head { height: 78px; display: flex; align-items: center; justify-content: center; gap: 14px; }
+.title { font-size: 58px; line-height: 1; transform: rotate(-1.5deg); }
+.top { height: 280px; padding: 12px 24px; box-sizing: border-box; display: flex; align-items: center; gap: 30px; transform: rotate(-.6deg); }
+.grid { flex: 1; padding: 16px; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px;
+  align-items: center; justify-items: center; box-sizing: border-box; transform: rotate(.4deg); }
+.grid .ball { width: 60px; height: 60px; font-size: 27px; }
+.prev { display: flex; gap: 12px; min-height: 58px; }
+.prev .ball { width: 58px; height: 58px; font-size: 26px; }
+.empty .face { font-size: 30px; color: #6b4a3a; text-align: center; font-family: 'Patrick Hand', cursive; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <svg class="flake" style="left:30px;top:120px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4 7.5l16 9M4 16.5l16-9M10 4.5l2 2 2-2M10 19.5l2-2 2 2"/></svg>
+  <svg class="flake" style="right:28px;top:16px" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4 7.5l16 9M4 16.5l16-9M10 4.5l2 2 2-2M10 19.5l2-2 2 2"/></svg>
+
+  <div class="head">
+    <svg width="44" height="54" viewBox="0 0 44 54" aria-hidden="true"><path d="M22 3 L36 22 L28 22 L40 38 L30 38 L40 50 L4 50 L14 38 L4 38 L16 22 L8 22 Z" fill="#3aa655" stroke="#2b1a12" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="5" r="4" fill="#ffd23f" stroke="#2b1a12" stroke-width="2"/></svg>
+    <div class="title f-title">Le bingo de Jean Mich Mich</div>
+    <svg width="44" height="54" viewBox="0 0 44 54" aria-hidden="true"><path d="M22 3 L36 22 L28 22 L40 38 L30 38 L40 50 L4 50 L14 38 L4 38 L16 22 L8 22 Z" fill="#3aa655" stroke="#2b1a12" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="5" r="4" fill="#ffd23f" stroke="#2b1a12" stroke-width="2"/></svg>
+  </div>
+
+  <div class="paper top">
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="cap" style="width:48px;height:22px"></div>
+      <div class="bigball" id="big" style="width:230px;height:230px;margin-top:-3px">
+        <div class="face f-num" id="last" style="width:140px;height:140px;font-size:92px"></div>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:30px;line-height:1" id="headline">Numéro tiré !</div>
+      <div style="font-size:22px;color:#6b4a3a">Les précédents :</div>
+      <div class="prev" id="prev"></div>
+      <div style="font-size:24px;margin-top:6px">Déjà tirés : <span id="count">0</span> sur 90 · partie <span id="game">1</span></div>
+      <div class="track" style="height:22px"><div class="candy" id="bar" style="width:0"></div></div>
+    </div>
+  </div>
+
+  <div class="paper grid" id="grid"></div>
+</div>
+<script src="../state.js"></script>
+<script src="common.js"></script>
+<script src="display.js"></script>
+</body>
+</html>
