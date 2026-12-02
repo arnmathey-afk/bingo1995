@@ -34,7 +34,8 @@
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Bingo-Jean-Mich-Mich-installation.exe"
     },
     "mac": {
       "target": [

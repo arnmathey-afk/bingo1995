@@ -36,6 +36,11 @@ Ensuite elle s'ouvre normalement.
 **Sur Windows :** `Bingo-Jean-Mich-Mich-portable.exe` (se lance directement) et un installateur classique.
 Si Windows affiche « Windows a protégé votre ordinateur » : **Informations complémentaires › Exécuter quand même**.
 
+### Télécharger le `.exe` sans PC
+
+À chaque mise à jour, GitHub fabrique tout seul la version Windows (environ 5 minutes).
+Elle se télécharge sur la page **Releases** du dépôt, version « Dernière version ».
+
 ## Pendant la soirée
 
 1. Brancher le deuxième écran (ou le projecteur) **avant** de lancer l'application.
