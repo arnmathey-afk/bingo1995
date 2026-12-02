@@ -8,7 +8,9 @@
     "postinstall": "node scripts/fetch-fonts.js",
     "start": "electron .",
     "test": "node --test test/state.test.js",
-    "dist": "electron-builder --win portable nsis"
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
   },
   "devDependencies": {
     "electron": "^39.0.0",
@@ -17,10 +19,33 @@
   "build": {
     "appId": "ch.jeanmichmich.bingo",
     "productName": "Bingo Jean Mich Mich",
-    "files": ["src/**/*", "package.json"],
-    "win": { "target": ["portable", "nsis"] },
-    "portable": { "artifactName": "Bingo-Jean-Mich-Mich-portable.exe" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "portable": {
+      "artifactName": "Bingo-Jean-Mich-Mich-portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.entertainment"
+    },
+    "dmg": {
+      "artifactName": "Bingo-Jean-Mich-Mich.dmg"
+    }
   },
   "license": "MIT"
 }

@@ -100,7 +100,7 @@
 
   document.addEventListener('keydown', (e) => {
     if ($('confirm').open) return;
-    if (e.ctrlKey && e.key.toLowerCase() === 'z') { e.preventDefault(); api.undo().then(render); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); api.undo().then(render); return; }
     if (/^[0-9]$/.test(e.key)) {
       e.preventDefault();
       buffer += e.key;

@@ -7,7 +7,7 @@ Application de bingo de Noël pour PC, sur deux écrans :
 
 Style « dessin » de Noël, grelots à chaque tirage, et la partie est sauvegardée en continu : en cas de plantage, on reprend où on en était.
 
-## Installer et lancer (Windows)
+## Installer et lancer (Mac ou Windows)
 
 1. Installer [Node.js](https://nodejs.org) (version LTS).
 2. Télécharger ce dépôt (bouton vert **Code › Download ZIP**, puis décompresser), ou `git clone`.
@@ -20,16 +20,21 @@ Style « dessin » de Noël, grelots à chaque tirage, et la partie est sauvegar
 
 `npm install` télécharge aussi les polices, pour que tout marche même sans Internet le soir même.
 
-### Créer un vrai `.exe`
+### Créer l'application
 
 ```
 npm run dist
 ```
 
-Le dossier `dist/` contient ensuite :
+Ça fabrique l'application pour l'ordinateur sur lequel tu es, dans le dossier `dist/`.
 
-- `Bingo-Jean-Mich-Mich-portable.exe` : se lance directement, rien à installer ;
-- un installateur classique.
+**Sur Mac :** `Bingo-Jean-Mich-Mich.dmg`. Ouvre-le et glisse l'app dans Applications.
+Au premier lancement, macOS dit qu'il ne peut pas vérifier le développeur (l'app n'est pas signée chez Apple) :
+fais **clic droit › Ouvrir › Ouvrir**, ou va dans **Réglages système › Confidentialité et sécurité › Ouvrir quand même**.
+Ensuite elle s'ouvre normalement.
+
+**Sur Windows :** `Bingo-Jean-Mich-Mich-portable.exe` (se lance directement) et un installateur classique.
+Si Windows affiche « Windows a protégé votre ordinateur » : **Informations complémentaires › Exécuter quand même**.
 
 ## Pendant la soirée
 
@@ -42,7 +47,7 @@ Le dossier `dist/` contient ensuite :
 | `4` `2` | marque le 42 (deux chiffres = validé tout seul) |
 | `7` puis `Entrée` | marque le 7 |
 | `Retour arrière` | corrige la saisie |
-| `Ctrl` + `Z` | annule le dernier numéro |
+| `Ctrl` + `Z` (`Cmd` + `Z` sur Mac) | annule le dernier numéro |
 
 Réglages dans le pupitre :
 
@@ -51,7 +56,7 @@ Réglages dans le pupitre :
 - **Rouvrir** : si la fenêtre d'affichage a été fermée ;
 - **Grelots** : coupe ou remet le son.
 
-La partie est enregistrée dans `%APPDATA%\bingo-jean-mich-mich\partie.json`.
+La partie est enregistrée dans `partie.json`, dans le dossier de données de l’app (Mac : `~/Library/Application Support/bingo-jean-mich-mich/`, Windows : `%APPDATA%\bingo-jean-mich-mich\`).
 
 ## Tester sans rien installer
 

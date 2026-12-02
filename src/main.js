@@ -139,7 +139,8 @@ ipcMain.handle('bingo:open-display', () => {
 });
 
 app.whenReady().then(() => {
-  Menu.setApplicationMenu(null);
+  // Sur Mac on garde le menu de l'app (Cmd+Q, Cmd+H…) ; ailleurs, pas de menu.
+  Menu.setApplicationMenu(process.platform === 'darwin' ? Menu.buildFromTemplate([{ role: 'appMenu' }]) : null);
   load();
   createControl();
   createDisplay();
