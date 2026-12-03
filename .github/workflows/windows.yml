@@ -18,16 +18,25 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm test
-      - run: npx electron-builder --win --publish never
+      - name: Version 90 numéros
+        run: npx electron-builder --win --config builder.config.js --publish never
+        env:
+          BINGO_MAX: 90
+      - name: Version 75 numéros
+        run: npx electron-builder --win --config builder.config.js --publish never
+        env:
+          BINGO_MAX: 75
       - uses: actions/upload-artifact@v4
         with:
           name: Bingo-Windows
-          path: dist/*.exe
+          path: dist*/*.exe
       - name: Mettre à jour la page de téléchargement
         uses: softprops/action-gh-release@v2
         with:
           tag_name: derniere-version
           name: Dernière version
-          body: "Téléchargez **Bingo-Jean-Mich-Mich-portable.exe** (se lance directement) ou l'installateur."
-          files: dist/*.exe
+          body: |
+            **Version 90 numéros** : Bingo-Jean-Mich-Mich-portable.exe (se lance directement) ou Bingo-Jean-Mich-Mich-installation.exe.
+            **Version 75 numéros** : Bingo-Jean-Mich-Mich-75-portable.exe ou Bingo-Jean-Mich-Mich-75-installation.exe.
+          files: dist*/*.exe
           make_latest: true

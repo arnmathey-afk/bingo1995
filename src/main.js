@@ -3,12 +3,18 @@ const { app, BrowserWindow, ipcMain, screen, Menu } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const S = require('./state');
+const pkg = require('../package.json');
+
+// Nombre de boules : 90 par défaut, 75 pour la version « 75 » (variable
+// BINGO_MAX en développement, champ bingoMax injecté au moment du build).
+const MAX = S.configure(Number(process.env.BINGO_MAX) || pkg.bingoMax || 90);
 
 let state = S.create();
 let control = null;
 let display = null;
 
-const saveFile = () => path.join(app.getPath('userData'), 'partie.json');
+// Une sauvegarde par version, pour que la 75 n'écrase jamais la 90.
+const saveFile = () => path.join(app.getPath('userData'), MAX === 90 ? 'partie.json' : 'partie-' + MAX + '.json');
 
 function load() {
   try {
@@ -31,6 +37,7 @@ function save() {
 function payload(event) {
   return {
     state,
+    max: MAX,
     event: event || null,
     screens: screen.getAllDisplays().length,
     displayOpen: !!display && !display.isDestroyed()
@@ -68,7 +75,7 @@ function placeDisplay() {
 
 function createDisplay() {
   display = new BrowserWindow({
-    title: 'Le bingo de Jean Mich Mich',
+    title: 'Le bingo de Jean Mich Mich' + (MAX === 90 ? '' : ' (' + MAX + ' numéros)'),
     frame: false,
     backgroundColor: '#b3122a',
     show: false,
@@ -91,7 +98,7 @@ function createDisplay() {
 function createControl() {
   const wa = screen.getPrimaryDisplay().workArea;
   control = new BrowserWindow({
-    title: 'Le bingo de Jean Mich Mich – pupitre',
+    title: 'Le bingo de Jean Mich Mich – pupitre' + (MAX === 90 ? '' : ' (' + MAX + ' numéros)'),
     width: Math.min(1280, wa.width),
     height: Math.min(800, wa.height),
     x: wa.x,

@@ -4,13 +4,24 @@
 
   const grid = document.getElementById('grid');
   const cells = [];
-  for (let n = 1; n <= 90; n++) {
-    const b = document.createElement('div');
-    b.className = 'ball off f-num';
-    b.style.transform = wobble(n);
-    b.textContent = n;
-    grid.appendChild(b);
-    cells.push(b);
+  let max = 0;
+
+  // La grille se construit selon le nombre de boules (90 ou 75).
+  function build(m) {
+    if (m === max) return;
+    max = m;
+    grid.innerHTML = '';
+    cells.length = 0;
+    grid.style.setProperty('--ball', m <= 80 ? '70px' : '60px');
+    for (let n = 1; n <= m; n++) {
+      const b = document.createElement('div');
+      b.className = 'ball off f-num';
+      b.style.transform = wobble(n);
+      b.textContent = n;
+      grid.appendChild(b);
+      cells.push(b);
+    }
+    document.querySelectorAll('.max').forEach((el) => { el.textContent = m; });
   }
 
   const big = document.getElementById('big');
@@ -18,6 +29,7 @@
   const prevEl = document.getElementById('prev');
 
   function render(p) {
+    build(p.max || 90);
     const s = p.state;
     const set = new Set(s.drawn);
     const last = s.drawn.length ? s.drawn[s.drawn.length - 1] : null;
@@ -49,7 +61,7 @@
 
     document.getElementById('count').textContent = s.drawn.length;
     document.getElementById('game').textContent = s.game;
-    document.getElementById('bar').style.width = (s.drawn.length / 90 * 100) + '%';
+    document.getElementById('bar').style.width = (s.drawn.length / max * 100) + '%';
 
     if (p.event && p.event.type === 'draw') {
       big.classList.remove('pop');

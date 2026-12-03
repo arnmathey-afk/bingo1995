@@ -3,8 +3,10 @@
 // Hors Electron (ouvert dans un navigateur), on simule l'API avec le stockage
 // local du navigateur : pratique pour tester sans rien installer.
 if (!window.bingo) {
-  const KEY = 'jmm-bingo';
   const S = window.BingoState;
+  // control.html?max=75 pour tester la version 75 dans le navigateur.
+  const MAX = S.configure(Number(new URLSearchParams(location.search).get('max')) || 90);
+  const KEY = MAX === 90 ? 'jmm-bingo' : 'jmm-bingo-' + MAX;
   const chan = 'BroadcastChannel' in window ? new BroadcastChannel(KEY) : null;
   const listeners = [];
   const read = () => {
@@ -14,21 +16,21 @@ if (!window.bingo) {
   const act = (fn) => {
     const r = fn(read());
     localStorage.setItem(KEY, JSON.stringify(r.state));
-    const p = { state: r.state, event: r.event, screens: 1 };
+    const p = { state: r.state, max: MAX, event: r.event, screens: 1 };
     emit(p);
     if (chan) chan.postMessage(p);
     return Promise.resolve(p);
   };
   if (chan) chan.onmessage = (e) => emit(e.data);
   window.bingo = {
-    get: () => Promise.resolve({ state: read(), event: null, screens: 1, displayOpen: true }),
+    get: () => Promise.resolve({ state: read(), max: MAX, event: null, screens: 1, displayOpen: true }),
     toggle: (n) => act((s) => S.toggle(s, Number(n))),
     undo: () => act(S.undo),
     newGame: () => act(S.newGame),
     setSide: (side) => act((s) => ({ state: S.setSide(s, side), event: null })),
     setSound: (on) => act((s) => ({ state: S.setSound(s, on), event: null })),
     nextScreen: () => Promise.resolve(),
-    openDisplay: () => { window.open('display.html', 'jmm-display'); return Promise.resolve(); },
+    openDisplay: () => { window.open('display.html' + location.search, 'jmm-display'); return Promise.resolve(); },
     onState: (cb) => listeners.push(cb)
   };
 }

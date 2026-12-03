@@ -4,16 +4,28 @@
 
   const pad = document.getElementById('pad');
   const keys = [];
-  for (let n = 1; n <= 90; n++) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'key';
-    b.textContent = n;
-    b.setAttribute('aria-pressed', 'false');
-    // blur : sinon la touche Entrée re-cliquerait le dernier bouton touché.
-    b.addEventListener('click', () => { b.blur(); api.toggle(n).then(render); });
-    pad.appendChild(b);
-    keys.push(b);
+  let max = 0;
+
+  // Le pad se construit selon le nombre de boules (90 ou 75).
+  function build(m) {
+    if (m === max) return;
+    max = m;
+    pad.innerHTML = '';
+    keys.length = 0;
+    pad.setAttribute('aria-label', 'Numéros 1 à ' + m);
+    if (m !== 90) document.querySelector('.title').textContent = 'Le bingo de Jean Mich Mich · pupitre ' + m;
+    document.querySelectorAll('.max').forEach((el) => { el.textContent = m; });
+    for (let n = 1; n <= m; n++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'key';
+      b.textContent = n;
+      b.setAttribute('aria-pressed', 'false');
+      // blur : sinon la touche Entrée re-cliquerait le dernier bouton touché.
+      b.addEventListener('click', () => { b.blur(); api.toggle(n).then(render); });
+      pad.appendChild(b);
+      keys.push(b);
+    }
   }
 
   const $ = (id) => document.getElementById(id);
@@ -21,6 +33,7 @@
 
   function render(p) {
     if (!p) return;
+    build(p.max || 90);
     current = p.state;
     const s = p.state;
     const set = new Set(s.drawn);
@@ -33,7 +46,7 @@
     $('last').textContent = last === null ? '–' : last;
     $('count').textContent = s.drawn.length;
     $('game').textContent = s.game;
-    $('bar').style.width = (s.drawn.length / 90 * 100) + '%';
+    $('bar').style.width = (s.drawn.length / max * 100) + '%';
     $('undo').disabled = !s.drawn.length;
     $('sound').checked = s.sound;
     document.querySelectorAll('[data-side]').forEach((b) => {
@@ -90,13 +103,13 @@
       showEntry(removing ? n + ' retiré' : n + ' !');
       api.toggle(n).then(render);
     } else if (n) {
-      showEntry(n + ' ? (1 à 90)');
+      showEntry(n + ' ? (1 à ' + max + ')');
     } else {
       showEntry('');
     }
     timer = setTimeout(() => showEntry(''), 2000);
   }
-  function S_isValid(n) { return Number.isInteger(n) && n >= 1 && n <= 90; }
+  function S_isValid(n) { return Number.isInteger(n) && n >= 1 && n <= max; }
 
   document.addEventListener('keydown', (e) => {
     if ($('confirm').open) return;

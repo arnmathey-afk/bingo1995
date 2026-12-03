@@ -4,8 +4,17 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.BingoState = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
-  const MAX = 90;
+  let MAX = 90; // 90 par défaut, 75 pour la version courte (voir configure)
   const SIDES = ['left', 'right', 'full'];
+
+  function configure(max) {
+    if (Number.isInteger(max) && max >= 10 && max <= 99) MAX = max;
+    return MAX;
+  }
+
+  function max() {
+    return MAX;
+  }
 
   function create() {
     return { drawn: [], game: 1, side: 'right', sound: true, displayId: null };
@@ -63,5 +72,5 @@
     return s.drawn.length ? s.drawn[s.drawn.length - 1] : null;
   }
 
-  return { MAX, SIDES, create, normalize, isValid, toggle, undo, newGame, setSide, setSound, last };
+  return { SIDES, configure, max, create, normalize, isValid, toggle, undo, newGame, setSide, setSound, last };
 });

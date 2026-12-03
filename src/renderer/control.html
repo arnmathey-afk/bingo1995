@@ -49,13 +49,13 @@ dialog::backdrop { background: rgba(20, 10, 5, .55); }
     <div class="paper pill"><span class="dot" id="dot"></span><span id="status">Écran public branché</span></div>
   </div>
   <div class="body">
-    <div class="paper pad" id="pad" role="group" aria-label="Numéros 1 à 90"></div>
+    <div class="paper pad" id="pad" role="group"></div>
     <div class="paper side">
       <div style="font-size:24px;text-align:center">Dernier numéro</div>
       <div class="bigball" id="big" style="align-self:center;width:150px;height:150px;border-width:4px">
         <div class="face f-num" id="last" style="width:92px;height:92px;font-size:56px;border-width:3px">–</div>
       </div>
-      <div style="font-size:21px">Tirés : <span id="count">0</span> / 90 · partie <span id="game">1</span></div>
+      <div style="font-size:21px">Tirés : <span id="count">0</span> / <span class="max">90</span> · partie <span id="game">1</span></div>
       <div class="track" style="height:18px"><div class="candy" id="bar" style="width:0"></div></div>
       <button type="button" class="act" id="undo">Oups, annuler le dernier</button>
       <button type="button" class="act red" id="new">Nouvelle partie…</button>
